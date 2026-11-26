@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APK-TUTI 2.0 | Operaciones Vivanda</title>
+<link rel="stylesheet" href="styles.css"><script src="ui.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="brand"><img class="brand-logo" src="images/vivanda.png" alt="Vivanda" width="60" height="60"><div><strong>APK-TUTI 2.0</strong><small>Operaciones Vivanda</small></div></div></header>
+<main>
+<section id="login" class="card login" hidden>
+<p class="eyebrow">CONTROL DE TIENDA</p><h1>Organiza tu turno.</h1>
+<p>Consulta procedimientos, verifica tareas y registra lo que ocurre en tienda.</p>
+<form id="access"><label>Perfil<select name="cuenta"><option value="supervisor">Supervisor de turno</option><option value="reponedor">Reponedor</option><option value="recepcion">Recepción y almacén</option><option value="jefe">Jefe de tienda</option></select></label>
+<label>Contraseña<input name="clave" type="password" required autocomplete="current-password"></label><button>Ingresar</button><small>Contraseña de demostración · Tuti-demo-26</small></form>
+</section>
+<section id="workspace" hidden>
+<div class="intro"><div><p class="eyebrow">PANEL DE OPERACIONES</p><h1 id="saludo"></h1><p id="turno-info"></p></div><button id="logout" class="outline">Salir</button></div>
+<div class="metrics"><article class="card"><small>Tareas completadas</small><strong id="total-tareas">0 / 0</strong></article><article class="card"><small>Incidencias del turno</small><strong id="total-incidencias">0</strong></article><article class="card"><small>Unidades de merma</small><strong id="total-mermas">0</strong></article></div>
+<div class="layout"><div class="stack">
+<section class="card panel"><div class="section-head"><h2>Turno y checklist</h2><button id="close-shift" class="outline" hidden>Cerrar turno</button></div>
+<form id="start-shift" class="inline"><label>Tipo de turno<select name="fase"><option value="apertura">Apertura</option><option value="cierre">Cierre</option></select></label><button>Iniciar turno</button></form>
+<div id="tasks"></div></section>
+<section class="card panel" id="records"><h2>Bitácora del turno</h2>
+<form id="incident" hidden><label>Categoría<select name="categoria"><option>equipamiento</option><option>infraestructura</option><option>abastecimiento</option><option>seguridad</option><option>clima</option></select></label><label>Descripción<textarea name="detalle" minlength="10" maxlength="1000" required></textarea></label><button>Registrar incidencia</button></form>
+<form id="loss" hidden><label>Producto<select name="codigo" id="products"></select></label><label>Unidades<input name="cantidad" type="number" min="1" step="1" required></label><label>Motivo<textarea name="detalle" minlength="10" maxlength="500" required></textarea></label><button>Registrar merma</button></form>
+<div id="events"></div></section>
+<section id="reports" class="card panel" hidden><h2>Reportes de cierre</h2><div id="report-list"></div></section>
+<section id="catalog" class="card panel" hidden><h2>Catálogo de productos</h2>
+<form id="new-product"><label>Código<input name="codigo" maxlength="16" pattern="[A-Za-z0-9-]+" required></label>
+<label>Nombre<input name="nombre" minlength="2" maxlength="100" required></label>
+<label>Stock inicial<input name="stock" type="number" min="0" max="999999999" step="1" required></label>
+<label>Precio en soles<input name="precio" type="number" min="0" max="9999999.99" step="0.01" required></label>
+<button>Agregar producto</button></form>
+<details><summary>Ver catálogo registrado</summary><div id="catalog-list"></div></details></section>
+<section class="card panel"><h2>Refrigeración</h2><div id="sensors"></div></section></div>
+<aside class="card assistant"><div class="assistant-head"><img class="assistant-avatar" src="images/asistente-vivanda.png" width="52" height="52" alt=""><div><h2>Asistente ViviBot</h2><small>Inteligencia artificial</small></div></div>
+<div id="messages" role="log" aria-live="polite"></div>
+<div id="suggestions"><button type="button" class="chip">Lista todos los productos de la tienda</button><button type="button" class="chip">¿Cuánto stock queda de arroz?</button><button type="button" class="chip">¿Qué incluye la orden OC-001?</button><button type="button" class="chip">¿Cómo actuar ante una alerta de temperatura?</button></div>
+<form id="chat" class="composer"><label class="sr-only" for="mensaje">Mensaje</label><input id="mensaje" name="mensaje" placeholder="Escribe una consulta…" maxlength="1000" required><button>Enviar</button></form></aside>
+</div></section>
+<p class="project-note">Proyecto académico con datos de demostración y lecturas de refrigeración de prueba.</p>
+<p id="notice" role="status" hidden></p>
+</main></body></html>
